@@ -77,6 +77,11 @@ e.g. `https://vastra-gotalandsregionen.github.io/app-features/features/migraine/
     - `semver`: an ordinary increasing version.
   - When a dev build's fixed version is bumped, or an app changes how it numbers builds, update `schema/app_versions.json` in the same change.
 
+- `targetIds` (optional, both flag types): limits the flag to specific app installations, e.g. `"targetIds": ["3f2b8c1e-5d47-4a90-b6e2-9c0d1a7f4e55"]`. For every other installation the flag is treated as absent: off, and not listed under "VGR testar". Omit the field to apply the flag to everyone.
+  - Each entry is an installation's test id: a random lowercase UUID the app creates on first use. The tester finds it at the bottom of "VGR testar" by tapping the version text three times, which also copies it.
+  - The id belongs to one installation in one environment. It changes if the app is reinstalled, and the dev and prod builds of the same app have different ids.
+  - This file is public. The ids are random and carry no other meaning, but don't add comments or keys that tie an id to a person.
+
 Flag keys are `snake_case`. Bump `updatedAt` on every change.
 
 ## Validate
