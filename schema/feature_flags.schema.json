@@ -30,6 +30,16 @@
         "android": { "$ref": "#/$defs/version" }
       }
     },
+    "targetIds": {
+      "description": "Limits the flag to specific app installations. Each entry is an installation's test id, shown in the app at the bottom of 'VGR testar' after tapping the version text three times. For every other installation the flag is treated as absent: off, and not listed. Omit the field to apply the flag to everyone.",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+      }
+    },
     "programme": {
       "description": "Heading and intro text for the 'VGR testar' page that lists the user flags.",
       "type": "object",
@@ -90,7 +100,8 @@
           "type": "string",
           "minLength": 1
         },
-        "minAppVersion": { "$ref": "#/$defs/minAppVersion" }
+        "minAppVersion": { "$ref": "#/$defs/minAppVersion" },
+        "targetIds": { "$ref": "#/$defs/targetIds" }
       }
     },
     "remoteFlag": {
@@ -101,7 +112,8 @@
       "properties": {
         "control": { "const": "remote" },
         "enabled": { "type": "boolean" },
-        "minAppVersion": { "$ref": "#/$defs/minAppVersion" }
+        "minAppVersion": { "$ref": "#/$defs/minAppVersion" },
+        "targetIds": { "$ref": "#/$defs/targetIds" }
       }
     }
   }
