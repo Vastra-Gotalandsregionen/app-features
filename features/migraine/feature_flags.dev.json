@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-30T13:51:00Z",
+  "updatedAt": "2026-12-02T09:11:00Z",
   "programme": {
     "title": "VGR testar",
     "intro": "Här kan du prova nya funktioner som vi utvecklar. Funktionerna kan ändras eller tas bort."
@@ -23,7 +23,10 @@
       "minAppVersion": {
         "ios": "1.5.0",
         "android": "1.5.0"
-      }
+      },
+      "targetIds": [
+        "00000000-0000-0000-0000-000000000000"
+      ]
     }
   }
 }
